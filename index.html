@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Chương 2 — Luật Pháp | 特定技能1号 Xây Dựng</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700&family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d1f3c;
+  --blue:#1a4a8a;
+  --sky:#2d7dd2;
+  --teal:#0e7490;
+  --accent:#f59e0b;
+  --green:#059669;
+  --red:#dc2626;
+  --purple:#7c3aed;
+  --bg:#f0f5fb;
+  --card:#ffffff;
+  --border:#d8e4f0;
+  --text:#1a2035;
+  --sub:#5a6a8a;
+  --ruby:#c0392b;
+  --correct-bg:#ecfdf5;
+  --correct-border:#059669;
+  --wrong-bg:#fef2f2;
+  --wrong-border:#dc2626;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* ===== HEADER ===== */
+.header{
+  background:linear-gradient(135deg,#0d1f3c 0%,#1a4a8a 55%,#0e7490 100%);
+  color:#fff;padding:28px 20px 24px;text-align:center;position:relative;overflow:hidden;
+}
+.header::before{content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.05);}
+.header::after{content:'';position:absolute;bottom:-40px;left:-30px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.04);}
+.header-badge{display:inline-block;background:rgba(245,158,11,.2);border:1px solid rgba(245,158,11,.5);color:#fcd34d;font-size:11px;font-weight:700;padding:3px 12px;border-radius:20px;letter-spacing:1px;margin-bottom:10px;}
+.header h1{font-family:'Noto Serif JP',serif;font-size:21px;font-weight:700;line-height:1.45;margin-bottom:5px;}
+.header p{font-size:12.5px;opacity:.8;margin-bottom:12px;}
+.header-pills{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:8px;}
+.hpill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:3px 11px;font-size:11px;font-weight:500;}
+
+/* ===== STICKY SCORE ===== */
+.scorebar{background:#fff;border-bottom:2px solid var(--border);padding:9px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.08);flex-wrap:wrap;}
+.sc-item{display:flex;align-items:center;gap:5px;font-size:12.5px;}
+.sc-dot{width:9px;height:9px;border-radius:50%;}
+.sc-dot.done{background:var(--sky);}
+.sc-dot.correct{background:var(--green);}
+.sc-dot.wrong{background:var(--red);}
+.sc-val{font-weight:700;font-size:14px;}
+.sc-label{color:var(--sub);font-size:11.5px;}
+.sc-div{width:1px;height:20px;background:var(--border);}
+.progress-wrap{flex:1;min-width:100px;}
+.progress-bar{height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--sky),var(--accent));border-radius:3px;transition:width .4s ease;width:0%;}
+.prog-text{font-size:10.5px;color:var(--sub);margin-top:2px;}
+
+/* ===== WRAP ===== */
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 48px;}
+
+/* ===== TOC ===== */
+.toc{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:14px 18px;margin:14px 0 20px;}
+.toc-title{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;}
+.toc-item{display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);font-size:12px;cursor:pointer;text-decoration:none;color:var(--text);transition:all .15s;}
+.toc-item:hover{border-color:var(--sky);background:#eef4fb;color:var(--blue);}
+.toc-num{background:var(--navy);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;min-width:36px;text-align:center;}
+
+/* ===== LESSON BLOCK ===== */
+.lesson{background:#fff;border:1.5px solid var(--border);border-radius:14px;margin-bottom:20px;overflow:hidden;}
+.lesson-head{
+  background:linear-gradient(135deg,var(--navy),var(--blue));
+  color:#fff;padding:12px 18px;
+  display:flex;align-items:flex-start;gap:10px;cursor:pointer;
+}
+.lesson-head:hover{opacity:.95;}
+.lesson-num{background:var(--accent);color:#000;font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:10px;white-space:nowrap;margin-top:2px;flex-shrink:0;}
+.lesson-title-jp{font-family:'Noto Serif JP',serif;font-size:15px;font-weight:700;line-height:1.5;}
+.lesson-title-vi{font-size:11.5px;opacity:.8;margin-top:2px;}
+.lesson-arrow{margin-left:auto;font-size:18px;transition:transform .3s;flex-shrink:0;margin-top:2px;}
+.lesson.open .lesson-arrow{transform:rotate(180deg);}
+
+.lesson-body{display:none;padding:18px;}
+.lesson.open .lesson-body{display:block;}
+
+/* ===== VOCAB ROW ===== */
+.vocab-table{width:100%;border-collapse:collapse;margin:10px 0;}
+.vocab-table th{background:#f0f5fb;font-size:11.5px;font-weight:700;color:var(--sub);text-transform:uppercase;padding:6px 12px;border-bottom:2px solid var(--border);}
+.vocab-table td{padding:8px 12px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:top;line-height:1.65;}
+.vocab-table tr:last-child td{border-bottom:none;}
+.vocab-table td:first-child{font-weight:700;color:var(--navy);white-space:nowrap;}
+.ruby-text{display:inline-block;}
+.furigana{display:block;font-size:10px;color:var(--sub);line-height:1.2;}
+
+/* ===== CONTENT BLOCKS ===== */
+.content-block{margin:12px 0;}
+.cb-title{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:7px;}
+.cb-badge{background:var(--sky);color:#fff;font-size:10px;padding:2px 8px;border-radius:8px;}
+.cb-badge.green{background:var(--green);}
+.cb-badge.amber{background:var(--accent);color:#000;}
+.cb-badge.purple{background:var(--purple);}
+
+.rule-list{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.rule-item{display:flex;gap:10px;padding:9px 12px;background:#f8faff;border-radius:9px;border-left:3px solid var(--sky);font-size:13px;line-height:1.7;}
+.rule-item .ri-icon{font-size:16px;flex-shrink:0;margin-top:1px;}
+.rule-item .ri-body .jp{font-weight:600;color:var(--navy);}
+.rule-item .ri-body .vi{font-size:12px;color:var(--sub);margin-top:2px;}
+.rule-item.green{border-left-color:var(--green);background:#f0fdf4;}
+.rule-item.amber{border-left-color:var(--accent);background:#fffbeb;}
+.rule-item.red{border-left-color:var(--red);background:#fff5f5;}
+.rule-item.purple{border-left-color:var(--purple);background:#f5f3ff;}
+
+.point-box{background:linear-gradient(135deg,#fffbeb,#fff8e1);border:1.5px solid #fcd34d;border-radius:10px;padding:12px 15px;margin:10px 0;font-size:13px;line-height:1.8;}
+.point-box .pb-head{font-weight:700;color:#92400e;display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:13.5px;}
+.point-box strong{color:var(--navy);}
+
+.number-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px;}
+.number-table th{background:var(--navy);color:#fff;padding:7px 12px;text-align:left;font-size:12px;}
+.number-table td{padding:7px 12px;border-bottom:1px solid var(--border);}
+.number-table tr:nth-child(even) td{background:#f8faff;}
+.number-table .num-val{font-weight:700;color:var(--sky);font-size:14px;}
+
+.warn-box{background:#fff5f5;border:1.5px solid #fca5a5;border-radius:10px;padding:11px 14px;margin:10px 0;font-size:13px;line-height:1.75;}
+.warn-box .wh{font-weight:700;color:var(--red);display:flex;align-items:center;gap:6px;margin-bottom:5px;}
+
+.info-box{background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:10px;padding:11px 14px;margin:10px 0;font-size:13px;line-height:1.75;}
+.info-box .ih{font-weight:700;color:var(--teal);display:flex;align-items:center;gap:6px;margin-bottom:5px;}
+
+.divider{height:1px;background:var(--border);margin:14px 0;}
+
+/* ===== QUIZ ZONE ===== */
+.quiz-zone{background:linear-gradient(135deg,#f0f5fb,#e8f0fb);border:2px solid var(--border);border-radius:13px;padding:16px;margin-top:16px;}
+.qz-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--border);}
+.qz-badge{background:var(--purple);color:#fff;font-size:10.5px;padding:3px 10px;border-radius:10px;}
+
+/* ===== QUESTION CARD ===== */
+.q-card{background:#fff;border:1.5px solid var(--border);border-radius:11px;padding:15px 17px;margin-bottom:12px;transition:border-color .2s,box-shadow .2s;}
+.q-card.all-correct{border-left:4px solid var(--green);}
+.q-card.has-wrong{border-left:4px solid var(--red);}
+.q-num-row{display:flex;align-items:center;gap:8px;margin-bottom:9px;}
+.q-num{background:var(--navy);color:#fff;font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:10px;}
+.q-pts{font-size:11px;color:var(--sub);background:var(--bg);padding:2px 8px;border-radius:8px;border:1px solid var(--border);}
+.q-text{font-size:13.5px;font-weight:500;line-height:1.85;color:var(--text);margin-bottom:12px;}
+.q-text .hl{color:var(--blue);font-weight:700;background:#e8f0fb;padding:0 5px;border-radius:4px;}
+
+.opts{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.opt{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:9px;border:1.5px solid var(--border);background:#fafbfe;cursor:pointer;font-size:13px;line-height:1.55;transition:all .15s;user-select:none;}
+.opt:hover{border-color:var(--sky);background:#eef4fb;}
+.opt.selected{border-color:var(--sky);background:#deedfb;color:var(--blue);}
+.opt.correct{border-color:var(--correct-border);background:var(--correct-bg);color:#065f46;font-weight:600;cursor:default;}
+.opt.wrong{border-color:var(--wrong-border);background:var(--wrong-bg);color:#991b1b;cursor:default;}
+.opt.disabled{cursor:default;opacity:.55;}
+.opt.disabled:hover{border-color:var(--border);background:#fafbfe;}
+.opt-key{min-width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:var(--border);color:var(--sub);transition:all .15s;flex-shrink:0;}
+.opt.selected .opt-key{background:var(--sky);color:#fff;}
+.opt.correct .opt-key{background:var(--green);color:#fff;}
+.opt.wrong .opt-key{background:var(--red);color:#fff;}
+.opt-icon{margin-left:auto;font-size:16px;flex-shrink:0;}
+
+.check-btn{margin-top:10px;padding:8px 22px;border-radius:8px;border:none;background:linear-gradient(135deg,var(--sky),var(--blue));color:#fff;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;font-family:'Noto Sans JP',sans-serif;box-shadow:0 2px 6px rgba(45,125,210,.3);}
+.check-btn:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(45,125,210,.4);}
+.check-btn:disabled{opacity:.3;cursor:not-allowed;transform:none;box-shadow:none;}
+
+.explain{display:none;margin-top:12px;border-radius:0 9px 9px 9px;overflow:hidden;}
+.explain.show{display:block;}
+.explain-header{background:linear-gradient(135deg,#fff8e1,#fff3cd);border-left:4px solid var(--accent);padding:8px 13px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.ans-mark{font-weight:700;font-size:12px;color:#92400e;}
+.ans-correct{background:var(--green);color:#fff;padding:2px 9px;border-radius:10px;font-size:12px;font-weight:700;}
+.explain-body{background:#fffef5;border:1px solid #fde68a;border-top:none;padding:10px 13px;font-size:13px;line-height:1.8;color:#3a2a00;}
+.explain-body .jp{font-size:12.5px;color:var(--sub);margin-top:6px;padding-top:6px;border-top:1px dashed #d0b060;}
+.explain-body strong{color:var(--navy);}
+
+/* ===== RESULT ===== */
+.result-panel{display:none;background:#fff;border:2px solid var(--accent);border-radius:16px;padding:24px;margin:20px 0;text-align:center;}
+.result-panel.show{display:block;}
+.res-score{font-family:'Noto Serif JP',serif;font-size:56px;font-weight:700;color:var(--navy);line-height:1;margin:10px 0 4px;}
+.res-score span{font-size:22px;color:var(--sub);font-family:'Noto Sans JP',sans-serif;}
+.res-msg{font-size:15px;color:var(--blue);font-weight:700;margin-bottom:16px;}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0;}
+.rg-item{background:var(--bg);border-radius:10px;padding:12px 8px;text-align:center;}
+.rg-val{font-size:22px;font-weight:700;margin-bottom:2px;}
+.rg-label{font-size:11px;color:var(--sub);}
+.rg-item.c .rg-val{color:var(--green);}
+.rg-item.w .rg-val{color:var(--red);}
+.rg-item.t .rg-val{color:var(--sky);}
+.retry-btn{background:linear-gradient(135deg,var(--accent),#d97706);color:#000;border:none;border-radius:10px;padding:11px 30px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Noto Sans JP',sans-serif;box-shadow:0 3px 10px rgba(245,158,11,.35);transition:all .2s;margin-top:8px;}
+.retry-btn:hover{transform:translateY(-2px);}
+
+.submit-area{text-align:center;margin-top:24px;padding:18px;background:#fff;border-radius:12px;border:1.5px dashed var(--border);}
+.submit-btn{background:linear-gradient(135deg,var(--green),#047857);color:#fff;border:none;border-radius:12px;padding:13px 36px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Noto Sans JP',sans-serif;box-shadow:0 3px 12px rgba(5,150,105,.3);transition:all .2s;}
+.submit-btn:hover{transform:translateY(-2px);}
+.submit-btn:disabled{opacity:.35;cursor:not-allowed;transform:none;}
+
+/* ===== LAW TAGS ===== */
+.law-tag{display:inline-block;background:var(--teal);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px;margin:2px 3px 2px 0;letter-spacing:.5px;}
+.law-tag.labor{background:#7c3aed;}
+.law-tag.safety{background:#059669;}
+.law-tag.env{background:#0e7490;}
+.law-tag.constr{background:#b45309;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  .header h1{font-size:18px;}
+  .res-grid{grid-template-columns:repeat(3,1fr);}
+  .toc-grid{grid-template-columns:1fr;}
+  .lesson-title-jp{font-size:13.5px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-badge">特定技能1号 | 建設 GINO</div>
+  <h1>第２章 — 法令<br><small style="font-size:14px;font-weight:400;font-family:'Noto Sans JP',sans-serif">Chương 2: Các Luật Cần Biết Khi Làm Việc Tại Nhật</small></h1>
+  <p>Lý thuyết song ngữ 🇯🇵🇻🇳 + Trắc nghiệm luyện tập theo từng mục</p>
+  <div class="header-pills">
+    <span class="hpill">📖 17 Bộ Luật</span>
+    <span class="hpill">✏️ Trắc nghiệm mỗi phần</span>
+    <span class="hpill">🔊 Có phiên âm</span>
+  </div>
+</div>
+
+<!-- SCORE BAR -->
+<div class="scorebar">
+  <div class="sc-item"><div class="sc-dot done"></div><span class="sc-val" id="sc-done">0</span><span class="sc-label">đã làm</span></div>
+  <div class="sc-div"></div>
+  <div class="sc-item"><div class="sc-dot correct"></div><span class="sc-val" id="sc-cor">0</span><span class="sc-label">đúng</span></div>
+  <div class="sc-div"></div>
+  <div class="sc-item"><div class="sc-dot wrong"></div><span class="sc-val" id="sc-wrg">0</span><span class="sc-label">sai</span></div>
+  <div class="sc-div"></div>
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+    <div class="prog-text" id="prog-text">0% hoàn thành</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- TOC -->
+<div class="toc">
+  <div class="toc-title">📋 Mục Lục — 目次 (もくじ)</div>
+  <div class="toc-grid">
+    <a class="toc-item" href="#s21"><span class="toc-num">2.1</span>Luật Lao động</a>
+    <a class="toc-item" href="#s22"><span class="toc-num">2.2</span>Luật Xây dựng</a>
+    <a class="toc-item" href="#s23"><span class="toc-num">2.3</span>Luật Tiêu chuẩn XD</a>
+    <a class="toc-item" href="#s24"><span class="toc-num">2.4</span>Luật Xử lý rác thải</a>
+    <a class="toc-item" href="#s25"><span class="toc-num">2.5</span>Luật Tái chế XD</a>
+    <a class="toc-item" href="#s26"><span class="toc-num">2.6</span>Luật Ô nhiễm KK</a>
+    <a class="toc-item" href="#s27"><span class="toc-num">2.7</span>Tiếng ồn & Rung</a>
+    <a class="toc-item" href="#s28"><span class="toc-num">2.8</span>Ô nhiễm nước</a>
+    <a class="toc-item" href="#s29"><span class="toc-num">2.9</span>Luật PCCC</a>
+    <a class="toc-item" href="#s2x"><span class="toc-num">2.10+</span>Các luật khác</a>
+  </div>
+</div>
+
+<!-- RESULT PANEL (global) -->
+<div class="result-panel" id="resultPanel">
+  <div style="font-size:36px;margin-bottom:8px">🏆</div>
+  <div class="res-score" id="resScore">0<span>/0</span></div>
+  <div class="res-msg" id="resMsg"></div>
+  <div class="res-grid">
+    <div class="rg-item c"><div class="rg-val" id="res-cor">0</div><div class="rg-label">Câu đúng ✅</div></div>
+    <div class="rg-item w"><div class="rg-val" id="res-wrg">0</div><div class="rg-label">Câu sai ❌</div></div>
+    <div class="rg-item t"><div class="rg-val" id="res-pct">0%</div><div class="rg-label">Tỉ lệ đúng</div></div>
+  </div>
+  <button class="retry-btn" onclick="retry()">🔄 Làm lại từ đầu</button>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 2.1 — LAO DONG -->
+<!-- ============================================================ -->
+<div class="lesson open" id="s21">
+  <div class="lesson-head" onclick="toggleLesson(this)">
+    <span class="lesson-num">2.1</span>
+    <div>
+      <div class="lesson-title-jp">労働法 <span style="font-size:11px;font-weight:400;opacity:.8">(ろうどうほう)</span></div>
+      <div class="lesson-title-vi">Luật Lao động</div>
+    </div>
+    <span class="lesson-arrow">▼</span>
+  </div>
+  <div class="lesson-body">
+
+    <!-- 2.1.1 -->
+    <div class="content-block">
+      <div class="cb-title"><span class="cb-badge">2.1.1</span>労働基準法 (ろうどうきじゅんほう) — Luật Tiêu chuẩn lao động</div>
+      <div class="info-box">
+        <div class="ih">💡 Tổng quan</div>
+        Quy định <strong>điều kiện lao động tối thiểu</strong>. Phần không đạt tiêu chuẩn bị coi là <strong>vi phạm luật</strong>. Điều kiện lao động bao gồm: tiền lương, giờ làm việc, sa thải, bồi thường tai nạn, an toàn vệ sinh, ký túc xá…
+      </div>
+
+      <ul class="rule-list">
+        <li class="rule-item">
+          <span class="ri-icon">⚖️</span>
+          <div class="ri-body">
+            <div class="jp">機会均等の原則 (きかいきんとうのげんそく) — Nguyên tắc bình đẳng</div>
+            <div class="vi">Không phân biệt đối xử về <strong>quốc tịch, tín ngưỡng, địa vị xã hội</strong> trong tiền lương & điều kiện lao động.</div>
+          </div>
+        </li>
+        <li class="rule-item red">
+          <span class="ri-icon">🚫</span>
+          <div class="ri-body">
+            <div class="jp">強制労働の禁止 (きょうせいろうどうのきんし) — Cấm lao động cưỡng bức</div>
+            <div class="vi">Không được ép buộc lao động bằng <strong>bạo lực, đe dọa, giam giữ</strong>.</div>
+          </div>
+        </li>
+        <li class="rule-item amber">
+          <span class="ri-icon">📋</span>
+          <div class="ri-body">
+            <div class="jp">労働条件の明示 (ろうどうじょうけんのめいじ) — Công bố rõ điều kiện lao động</div>
+            <div class="vi">Người sử dụng LĐ <strong>bắt buộc</strong> phải thông báo rõ 6 hạng mục: (1)thời hạn HĐ, (2)tiêu chí gia hạn, (3)địa điểm/nội dung việc làm, (4)giờ làm/nghỉ, (5)tiền lương/ngày trả, (6)sa thải.</div>
+          </div>
+        </li>
+        <li class="rule-item green">
+          <span class="ri-icon">🚫</span>
+          <div class="ri-body">
+            <div class="jp">解雇制限 (かいこせいげん) — Hạn chế sa thải</div>
+            <div class="vi">Không được sa thải NLĐ trong thời gian <strong>nghỉ điều trị do bị thương/bệnh</strong> khi làm việc + <strong>30 ngày</strong> sau đó.</div>
+          </div>
+        </li>
+        <li class="rule-item">
+          <span class="ri-icon">📢</span>
+          <div class="ri-body">
+            <div class="jp">解雇予告 (かいこよこく) — Thông báo sa thải</div>
+            <div class="vi">Phải thông báo trước <strong>30 ngày</strong> nếu định sa thải.</div>
+          </div>
+        </li>
+      </ul>
+
+      <div class="point-box">
+        <div class="pb-head">💴 賃金の5原則 (ちんぎんのごげんそく) — 5 Nguyên tắc trả lương</div>
+        ① <strong>Bằng tiền</strong> (通貨・つうか) &nbsp;② <strong>Trực tiếp</strong> cho NLĐ (直接・ちょくせつ) &nbsp;③ <strong>Toàn bộ</strong> số tiền (全額・ぜんがく) &nbsp;④ <strong>Ít nhất 1 lần/tháng</strong> (毎月・まいつき) &nbsp;⑤ <strong>Vào ngày cố định</strong> (一定期日・いっていきじつ)
+      </div>
+
+      <div class="point-box">
+        <div class="pb-head">⏰ 法定労働時間 (ほうていろうどうじかん) — Giờ làm việc theo luật</div>
+        <strong>Tuần: tối đa 40 giờ</strong> (週40時間・しゅう40じかん) | <strong>Ngày: tối đa 8 giờ</strong> (1日8時間・いちにち8じかん)<br>
+        Nghỉ giải lao: &gt;6h → <strong>45 phút</strong> | &gt;8h → <strong>1 giờ</strong><br>
+        Nghỉ tuần: <strong>ít nhất 1 ngày/tuần</strong> (週1日・しゅう1にち)
+      </div>
+
+      <div class="point-box">
+        <div class="pb-head">🕐 時間外労働 (じかんがいろうどう) — Làm thêm giờ</div>
+        Giới hạn làm thêm: <strong>45 giờ/tháng, 360 giờ/năm</strong><br>
+        Tỉ lệ lương thêm: Thêm giờ thường <strong>+25%</strong> | Ngày nghỉ <strong>+35%</strong> | Đêm (22h-5h) <strong>+25%</strong><br>
+        <span style="font-size:12px;color:#92400e">Ngành XD: quy định trần này áp dụng từ <strong>tháng 4/2024</strong></span>
+      </div>
+
+      <table class="number-table">
+        <tr><th>Năm làm việc (勤続年数・きんぞくねんすう)</th><th>Ngày phép (付与日数・ふよにっすう)</th></tr>
+        <tr><td>0.5 năm</td><td class="num-val">10 ngày</td></tr>
+        <tr><td>1.5 năm</td><td class="num-val">11 ngày</td></tr>
+        <tr><td>2.5 năm</td><td class="num-val">12 ngày</td></tr>
+        <tr><td>3.5 năm</td><td class="num-val">14 ngày</td></tr>
+        <tr><td>4.5 năm</td><td class="num-val">16 ngày</td></tr>
+        <tr><td>5.5 năm</td><td class="num-val">18 ngày</td></tr>
+        <tr><td>6.5 năm trở lên</td><td class="num-val">20 ngày (tối đa)</td></tr>
+      </table>
+      <div class="warn-box">
+        <div class="wh">⚠️ Lưu ý</div>
+        Mua lại ngày phép chưa dùng là <strong>PHẠM LUẬT</strong> (有給休暇の買い取りは違法・ゆうきゅうきゅうかのかいとりはいほう). Điều kiện được nghỉ phép: làm liên tục đủ 6 tháng và đi làm &gt; 80% số ngày quy định.
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 2.1.2 -->
+    <div class="content-block">
+      <div class="cb-title"><span class="cb-badge green">2.1.2</span>労働安全衛生法 (ろうどうあんぜんえいせいほう) — Luật An toàn vệ sinh lao động</div>
+      <ul class="rule-list">
+        <li class="rule-item green">
+          <span class="ri-icon">🏗️</span>
+          <div class="ri-body">
+            <div class="jp">墜落・転落事故 (ついらく・てんらく) — Ngã, rơi cao</div>
+            <div class="vi">Nguyên nhân <strong>số 1 tử vong</strong> ngành XD (2021): <strong>110/288 vụ</strong>. Phải dùng <strong>dây đai toàn thân (フルハーネス型・がた)</strong> khi làm trên cao.</div>
+          </div>
+        </li>
+        <li class="rule-item amber">
+          <span class="ri-icon">🩺</span>
+          <div class="ri-body">
+            <div class="jp">健康診断 (けんこうしんだん) — Khám sức khỏe</div>
+            <div class="vi">Doanh nghiệp có nghĩa vụ khám SK định kỳ cho NV: <strong>1 lần/năm</strong>. Khám khi tuyển dụng mới.</div>
+          </div>
+        </li>
+        <li class="rule-item purple">
+          <span class="ri-icon">📊</span>
+          <div class="ri-body">
+            <div class="jp">ストレスチェック — Kiểm tra mức độ căng thẳng</div>
+            <div class="vi">Nơi làm việc có <strong>từ 50 người trở lên</strong>: bắt buộc kiểm tra stress <strong>1 lần/năm</strong>.</div>
+          </div>
+        </li>
+        <li class="rule-item">
+          <span class="ri-icon">🔍</span>
+          <div class="ri-body">
+            <div class="jp">KY活動 (ケーワイかつどう) — Hoạt động dự báo nguy hiểm</div>
+            <div class="vi">"KY" = 危険予知 (きけんよち) — Tìm ra và ngăn ngừa trước rủi ro có thể xảy ra tại công trường.</div>
+          </div>
+        </li>
+        <li class="rule-item red">
+          <span class="ri-icon">🌡️</span>
+          <div class="ri-body">
+            <div class="jp">熱中症予防 (ねっちゅうしょうよぼう) — Phòng sốc nhiệt</div>
+            <div class="vi">Mùa hè cần: đảm bảo <strong>bóng mát, nước uống, kẹo muối</strong>, chuẩn bị cấp cứu.</div>
+          </div>
+        </li>
+      </ul>
+      <div class="point-box">
+        <div class="pb-head">📊 Thứ hạng tai nạn chết người ngành XD năm 2021 (288 vụ)</div>
+        🥇 <strong>墜落・転落 (ついらく)</strong> — Rơi/ngã: 110 vụ<br>
+        🥈 <strong>崩壊・倒壊 (ほうかい)</strong> — Sập/đổ: 31 vụ<br>
+        🥉 <strong>はさまれ・巻き込まれ</strong> — Kẹp/cuốn: 27 vụ<br>
+        4️⃣ <strong>交通事故 (こうつうじこ)</strong> — Tai nạn GT: 25 vụ<br>
+        5️⃣ <strong>激突され (げきとつ)</strong> — Va chạm: 19 vụ
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 2.1.3 - 2.1.7 tóm tắt -->
+    <div class="content-block">
+      <div class="cb-title"><span class="cb-badge amber">2.1.3–2.1.7</span>Các Luật Lao Động Khác</div>
+      <ul class="rule-list">
+        <li class="rule-item">
+          <span class="ri-icon">💴</span>
+          <div class="ri-body">
+            <div class="jp">最低賃金法 (さいていちんぎんほう) — Luật Tiền lương tối thiểu</div>
+            <div class="vi">Quy định <strong>lương tối thiểu theo từng tỉnh/thành</strong>. Vi phạm bị xử phạt. Áp dụng cho TẤT CẢ lao động kể cả người nước ngoài.</div>
+          </div>
+        </li>
+        <li class="rule-item red">
+          <span class="ri-icon">🏥</span>
+          <div class="ri-body">
+            <div class="jp">労災保険法 (ろうさいほけんほう) — Luật Bảo hiểm tai nạn LĐ</div>
+            <div class="vi">Bị thương/bệnh/chết do <strong>tai nạn lao động hoặc trên đường đi làm</strong> → được chi trả bảo hiểm. Toàn bộ phí bảo hiểm do <strong>chủ doanh nghiệp</strong> đóng. ⚠️ <strong>Che giấu tai nạn là phạm tội!</strong></div>
+          </div>
+        </li>
+        <li class="rule-item green">
+          <span class="ri-icon">💼</span>
+          <div class="ri-body">
+            <div class="jp">雇用保険法 (こようほけんほう) — Luật Bảo hiểm việc làm</div>
+            <div class="vi">Thất nghiệp → được nhận trợ cấp thất nghiệp nếu đã tham gia BH <strong>tổng cộng 12 tháng trong 2 năm gần nhất</strong>. Kể cả người nước ngoài (特定技能・とくていぎのう).</div>
+          </div>
+        </li>
+        <li class="rule-item purple">
+          <span class="ri-icon">🏗️</span>
+          <div class="ri-body">
+            <div class="jp">建設労働者雇用改善法 (けんせつろうどうしゃこようかいぜんほう)</div>
+            <div class="vi">Kế hoạch cải thiện việc làm XD lần 10 (2021-2025): Phát triển thế hệ trẻ, cải thiện môi trường LĐ, thúc đẩy CCUS, hỗ trợ lao động nước ngoài.</div>
+          </div>
+        </li>
+        <li class="rule-item">
+          <span class="ri-icon">🎓</span>
+          <div class="ri-body">
+            <div class="jp">職業能力開発促進法 (しょくぎょうのうりょくかいはつそくしんほう)</div>
+            <div class="vi">Đào tạo nghề + <strong>Kiểm định kỹ năng (技能検定)</strong>. Ngành XD có <strong>32 loại</strong> kiểm định kỹ năng. Đậu → được gọi là <strong>技能士 (ぎのうし)</strong>.</div>
+          </div>
+        </li>
+      </ul>
+      <div class="warn-box">
+        <div class="wh">⚠️ 労災かくし (ろうさいかくし) — Che giấu tai nạn LĐ</div>
+        Khi xảy ra tai nạn, chủ doanh nghiệp <strong>BẮT BUỘC</strong> phải nộp "Báo cáo thương vong lao động" (労働者死傷病報告) lên Phòng giám sát tiêu chuẩn LĐ. Không nộp = <strong>vi phạm Luật An toàn vệ sinh LĐ = TỘI PHẠM</strong>. Đừng hợp tác với hành vi này!
+      </div>
+    </div>
+
+    <!-- QUIZ 2.1 -->
+    <div class="quiz-zone" id="qz-s21">
+      <div class="qz-title">✏️ <span class="qz-badge">Trắc nghiệm 2.1</span> Luật Lao động — 8 câu</div>
+      <div id="qz-s21-cards"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 2.2 — KENSETUGYOHO -->
+<!-- ============================================================ -->
+<div class="lesson" id="s22">
+  <div class="lesson-head" onclick="toggleLesson(this)">
+    <span class="lesson-num">2.2</span>
+    <div>
+      <div class="lesson-title-jp">建設業法 <span style="font-size:11px;font-weight:400;opacity:.8">(けんせつぎょうほう)</span></div>
+      <div class="lesson-title-vi">Luật Xây dựng</div>
+    </div>
+    <span class="lesson-arrow">▼</span>
+  </div>
+  <div class="lesson-body">
+    <div class="info-box">
+      <div class="ih">💡 Mục đích</div>
+      Góp phần <strong>thúc đẩy phúc lợi công cộng</strong> (公共の福祉の増進・こうきょうのふくしのぞうしん) bằng cách đạt 5 mục tiêu dưới đây.
+    </div>
+    <ul class="rule-list">
+      <li class="rule-item"><span class="ri-icon">1️⃣</span><div class="ri-body"><div class="jp">建設業を営む者の資質の向上 — Nâng cao trình độ người hoạt động XD</div><div class="vi">→ 建設業許可 (けんせつぎょうきょか) — Giấy phép trong ngành XD</div></div></li>
+      <li class="rule-item"><span class="ri-icon">2️⃣</span><div class="ri-body"><div class="jp">建設工事の請負契約の適正化 — Chuẩn hoá hợp đồng thầu</div><div class="vi">→ 見積書 (みつもりしょ)・契約書 (けいやくしょ) — Báo giá & hợp đồng</div></div></li>
+      <li class="rule-item"><span class="ri-icon">3️⃣</span><div class="ri-body"><div class="jp">適正な施工の確保 — Đảm bảo thi công đúng chuẩn</div><div class="vi">→ 主任技術者 (しゅにんぎじゅつしゃ)・監理技術者 (かんりぎじゅつしゃ)</div></div></li>
+      <li class="rule-item"><span class="ri-icon">4️⃣</span><div class="ri-body"><div class="jp">発注者の保護 — Bảo vệ người đặt hàng</div><div class="vi">→ 現場代理人 (げんばだいりにん)、施工体制台帳 (せこうたいせいだいちょう)</div></div></li>
+      <li class="rule-item"><span class="ri-icon">5️⃣</span><div class="ri-body"><div class="jp">建設業の健全な発達の促進 — Thúc đẩy ngành XD phát triển lành mạnh</div><div class="vi"></div></div></li>
+    </ul>
+    <div class="point-box">
+      <div class="pb-head">📋 Ngành nghề cần giấy phép: 29 loại (許可が必要な29業種・ぎょうしゅ)</div>
+      土木/建築/大工/左官/とび・土工/石/屋根/電気/管/タイル/鋼構造物/鉄筋/舗装/しゅんせつ/板金/ガラス/塗装/防水/内装仕上/機械器具設置/熱絶縁/電気通信/造園/さく井/建具/水道施設/消防施設/清掃施設/<strong>解体</strong>
+    </div>
+    <div class="quiz-zone" id="qz-s22">
+      <div class="qz-title">✏️ <span class="qz-badge">Trắc nghiệm 2.2</span> Luật Xây dựng — 3 câu</div>
+      <div id="qz-s22-cards"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 2.3 — KENCHIKU KIJUNHO -->
+<!-- ============================================================ -->
+<div class="lesson" id="s23">
+  <div class="lesson-head" onclick="toggleLesson(this)">
+    <span class="lesson-num">2.3</span>
+    <div>
+      <div class="lesson-title-jp">建築基準法 <span style="font-size:11px;font-weight:400;opacity:.8">(けんちくきじゅんほう)</span></div>
+      <div class="lesson-title-vi">Luật Tiêu chuẩn Xây dựng</div>
+    </div>
+    <span class="lesson-arrow">▼</span>
+  </div>
+  <div class="lesson-body">
+    <div class="info-box">
+      <div class="ih">💡 Mục đích</div>
+      Quy định các tiêu chuẩn <strong>tối thiểu</strong> khi xây dựng/sử dụng công trình → cuộc sống <strong>an toàn, an tâm</strong>.
+    </div>
+    <ul class="rule-list">
+      <li class="rule-item"><span class="ri-icon">🏢</span><div class="ri-body">
+        <div class="jp">単体規定 (たんたいきてい) — Quy định cho công trình đơn lập</div>
+        <div class="vi">Tiêu chuẩn về: độ an toàn, độ bền, <strong>chống động đất</strong>, phòng cháy, mái/tường ngoài, chiếu sáng, thông gió, toilet, thiết bị điện…</div>
+      </div></li>
+      <li class="rule-item amber"><span class="ri-icon">🏙️</span><div class="ri-body">
+        <div class="jp">集団規定 (しゅうだんきてい) — Quy định cho nhóm công trình</div>
+        <div class="vi">Đảm bảo <strong>môi trường đô thị tốt</strong>: mật độ xây dựng (建ぺい率), hệ số sử dụng đất (容積率), giới hạn chiều cao, khu phòng cháy… Áp dụng trong khu vực <strong>quy hoạch đô thị</strong>.</div>
+      </div></li>
+    </ul>
+    <div class="quiz-zone" id="qz-s23">
+      <div class="qz-title">✏️ <span class="qz-badge">Trắc nghiệm 2.3</span> Tiêu chuẩn XD — 2 câu</div>
+      <div id="qz-s23-cards"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 2.4-2.6 MÔI TRƯỜNG -->
+<!-- ============================================================ -->
+<div class="lesson" id="s24">
+  <div class="lesson-head" onclick="toggleLesson(this)">
+    <span class="lesson-num">2.4–2.6</span>
+    <div>
+      <div class="lesson-title-jp">廃棄物・リサイクル・大気汚染 <span style="font-size:11px;font-weight:400;opacity:.8">(はいきぶつ・たいきおせん)</span></div>
+      <div class="lesson-title-vi">Rác thải, Tái chế, Ô nhiễm không khí</div>
+    </div>
+    <span class="lesson-arrow">▼</span>
+  </div>
+  <div class="lesson-body">
+    <ul class="rule-list">
+      <li class="rule-item"><span class="ri-icon">🗑️</span><div class="ri-body">
+        <div class="jp">廃棄物処理法 (はいきぶつしょりほう) — Luật Xử lý rác thải</div>
+        <div class="vi">Rác XD phải có <strong>giấy phép thu gom vận chuyển rác thải</strong>. Nhà thầu chính phải lập <strong>bản kê khai (マニフェスト)</strong> theo dõi từng công đoạn xử lý cho đến khi rác được xử lý cuối cùng (kể cả tái chế).</div>
+      </div></li>
+      <li class="rule-item green"><span class="ri-icon">♻️</span><div class="ri-body">
+        <div class="jp">建設リサイクル法 (けんせつリサイクルほう) — Luật Tái chế XD</div>
+        <div class="vi">Phải <strong>phân loại rác theo từng loại vật liệu</strong>, thúc đẩy tái chế và tái sử dụng. Lưu trữ rác đúng nơi, đúng cách quy định.</div>
+      </div></li>
+      <li class="rule-item amber"><span class="ri-icon">💨</span><div class="ri-body">
+        <div class="jp">大気汚染防止法 (たいきおせんぼうしほう) — Luật Ngăn ô nhiễm KK</div>
+        <div class="vi">Công trình tháo dỡ nhà có <strong>amiăng (アスベスト)</strong>: phải thông báo cho <strong>UBND tỉnh trước 14 ngày</strong> trước khi bắt đầu công việc.</div>
+      </div></li>
+    </ul>
+    <div class="quiz-zone" id="qz-s24">
+      <div class="qz-title">✏️ <span class="qz-badge">Trắc nghiệm 2.4–2.6</span> Môi trường — 3 câu</div>
+      <div id="qz-s24-cards"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 2.7-2.9 TIẾNG ỒN, NƯỚC, PCCC -->
+<!-- ============================================================ -->
+<div class="lesson" id="s27">
+  <div class="lesson-head" onclick="toggleLesson(this)">
+    <span class="lesson-num">2.7–2.9</span>
+    <div>
+      <div class="lesson-title-jp">騒音・水質・消防法 <span style="font-size:11px;font-weight:400;opacity:.8">(そうおん・すいしつ・しょうぼう)</span></div>
+      <div class="lesson-title-vi">Tiếng ồn, Ô nhiễm nước, PCCC</div>
+    </div>
+    <span class="lesson-arrow">▼</span>
+  </div>
+  <div class="lesson-body">
+    <ul class="rule-list">
+      <li class="rule-item"><span class="ri-icon">🔊</span><div class="ri-body">
+        <div class="jp">騒音規制法・振動防止法 (そうおんきせいほう・しんどうぼうしほう)</div>
+        <div class="vi">Khi thiết kế XD phải xem xét: chọn <strong>phương pháp ít tiếng ồn</strong>, máy xây dựng tiếng ồn thấp, thời gian thi công, bố trí nguồn ồn, lắp tường cách âm.</div>
+      </div></li>
+      <li class="rule-item amber"><span class="ri-icon">💧</span><div class="ri-body">
+        <div class="jp">水質汚濁防止法 (すいしつおだくぼうしほう) — Luật Ngăn ô nhiễm nước</div>
+        <div class="vi">Nước thải từ công trường xả vào cống/sông phải tuân theo <strong>tiêu chuẩn của từng tỉnh</strong>. Nước qua bê tông (kiềm cao) cần <strong>xử lý trung hòa</strong> trước khi xả.</div>
+      </div></li>
+      <li class="rule-item red"><span class="ri-icon">🚒</span><div class="ri-body">
+        <div class="jp">消防法 (しょうぼうほう) — Luật PCCC</div>
+        <div class="vi">Công trình phải có: <strong>bình chữa cháy (消火器・しょうかき)</strong>, họng nước trong nhà, sprinkler, thang sơ tán, thiết bị báo cháy… theo quy định.</div>
+      </div></li>
+    </ul>
+    <div class="quiz-zone" id="qz-s27">
+      <div class="qz-title">✏️ <span class="qz-badge">Trắc nghiệm 2.7–2.9</span> — 3 câu</div>
+      <div id="qz-s27-cards"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 2.10+ CÁC LUẬT KHÁC -->
+<!-- ============================================================ -->
+<div class="lesson" id="s2x">
+  <div class="lesson-head" onclick="toggleLesson(this)">
+    <span class="lesson-num">2.10–2.17</span>
+    <div>
+      <div class="lesson-title-jp">その他の法令 <span style="font-size:11px;font-weight:400;opacity:.8">(そのたのほうれい)</span></div>
+      <div class="lesson-title-vi">Các luật khác (Điện, Viễn thông, Hàng không…)</div>
+    </div>
+    <span class="lesson-arrow">▼</span>
+  </div>
+  <div class="lesson-body">
+    <table class="vocab-table">
+      <tr>
+        <th>Luật</th>
+        <th>Tên tiếng Nhật</th>
+        <th>Điểm chính cần nhớ</th>
+      </tr>
+      <tr>
+        <td>Nước cấp</td>
+        <td>水道法 (すいどうほう)</td>
+        <td>Cung cấp nước sạch, đủ, giá thấp. Phải bố trí kỹ sư theo quy định.</td>
+      </tr>
+      <tr>
+        <td>Nước thải</td>
+        <td>下水道法 (げすいどうほう)</td>
+        <td>Không xả chất độc vào cống: cadmium, chì, kẽm, đồng… vượt tiêu chuẩn.</td>
+      </tr>
+      <tr>
+        <td>Khí ga</td>
+        <td>ガス事業法 (がすじぎょうほう)</td>
+        <td>Rò rỉ khí ga → tai nạn chết người. Quy định chi tiết máy móc, thoát khí.</td>
+      </tr>
+      <tr>
+        <td>Điện</td>
+        <td>電気事業法 (でんきじぎょうほう)</td>
+        <td>Rò điện → cháy, điện giật. Quy định an toàn vận hành, thi công, bảo trì.</td>
+      </tr>
+      <tr>
+        <td>Viễn thông</td>
+        <td>電気通信事業法 (でんきつうしんじぎょうほう)</td>
+        <td>Phải thi công bởi kỹ sư có <strong>chứng chỉ đảm nhiệm thi công (工事担任者資格)</strong>.</td>
+      </tr>
+      <tr>
+        <td>Tần số VTĐ</td>
+        <td>電波法 (でんぱほう)</td>
+        <td>Máy bộ đàm cần giấy phép. Dùng không phép = vi phạm. Máy nước ngoài không được Nhật phê duyệt = bất hợp pháp.</td>
+      </tr>
+      <tr>
+        <td>Hàng không</td>
+        <td>航空法 (こうくうほう)</td>
+        <td>Công trình/cần cẩu cao &gt; <strong>60m</strong>: bắt buộc lắp <strong>đèn cảnh báo chướng ngại (航空障害灯)</strong>. Drone ≥ 100g: phải đăng ký.</td>
+      </tr>
+      <tr>
+        <td>Bãi đỗ xe</td>
+        <td>駐車場法 (ちゅうしゃじょうほう)</td>
+        <td>Xây bãi đỗ xe phải <strong>thông báo chính quyền địa phương trước khi khởi công</strong>.</td>
+      </tr>
+    </table>
+    <div class="quiz-zone" id="qz-s2x">
+      <div class="qz-title">✏️ <span class="qz-badge">Trắc nghiệm 2.10–2.17</span> — 4 câu</div>
+      <div id="qz-s2x-cards"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SUBMIT -->
+<div class="submit-area">
+  <div style="font-size:13px;color:var(--sub);margin-bottom:12px;">Làm hết tất cả câu hỏi rồi bấm xem kết quả!</div>
+  <button class="submit-btn" id="submitBtn" disabled onclick="submitAll()">📊 Xem kết quả tổng hợp</button>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+// ===== QUESTION DATA =====
+const SECTIONS = {
+  's21': [
+    {
+      id:1,
+      q:"労働基準法（ろうどうきじゅんほう）において、使用者（しようしゃ）が労働者（ろうどうしゃ）を解雇（かいこ）しようとする場合、原則（げんそく）として何日（なんにち）前（まえ）に予告（よこく）しなければならないか。",
+      opts:["14日前（じゅうよっかまえ）","30日前（さんじゅうにちまえ）","60日前（ろくじゅうにちまえ）"],
+      ans:1,
+      vi:"<strong>解雇予告 (かいこよこく)</strong> — Thông báo sa thải: phải báo trước <strong>30 ngày</strong>.",
+      jp:"解雇しようとする場合、原則として30日前に予告しなければなりません。"
+    },
+    {
+      id:2,
+      q:"法定（ほうてい）労働時間（ろうどうじかん）の原則（げんそく）はどれか。",
+      opts:["週（しゅう）48時間（じかん）、1日（いちにち）10時間（じかん）","週（しゅう）40時間（じかん）、1日（いちにち）8時間（じかん）","週（しゅう）35時間（じかん）、1日（いちにち）7時間（じかん）"],
+      ans:1,
+      vi:"Giờ làm việc hợp pháp: <strong>tối đa 40 giờ/tuần, 8 giờ/ngày</strong>.",
+      jp:"法定労働時間の原則は「週40時間、1日8時間」です。"
+    },
+    {
+      id:3,
+      q:"労働時間（ろうどうじかん）が8時間（じかん）を超（こ）える場合（ばあい）、与（あた）えなければならない休憩時間（きゅうけいじかん）はどれか。",
+      opts:["30分（さんじゅっぷん）","45分（よんじゅうごふん）","1時間（いちじかん）"],
+      ans:2,
+      vi:"Làm việc trên 8 giờ: phải cho nghỉ <strong>1 giờ</strong>. (Trên 6 giờ: 45 phút)",
+      jp:"8時間を超える場合は1時間の休憩を与えなければなりません。"
+    },
+    {
+      id:4,
+      q:"通常（つうじょう）の時間外労働（じかんがいろうどう）（残業・ざんぎょう）に対（たい）する割増賃金率（わりましちんぎんりつ）は最低（さいてい）いくらか。",
+      opts:["25%以上（いじょう）","35%以上（いじょう）","50%以上（いじょう）"],
+      ans:0,
+      vi:"Lương tăng ca thông thường: tối thiểu <strong>+25%</strong>. Ngày nghỉ: +35%, Ban đêm: +25%.",
+      jp:"通常残業の割増率は25%以上です。休日出勤は35%以上です。"
+    },
+    {
+      id:5,
+      q:"雇入（やといい）れの日（ひ）から6か月（ろくかげつ）継続（けいぞく）勤務（きんむ）し、所定（しょてい）労働日（ろうどうび）の8割以上（はちわりいじょう）出勤（しゅっきん）した労働者（ろうどうしゃ）に付与（ふよ）される年次有給休暇（ねんじゆうきゅうきゅうか）は何日（なんにち）か。",
+      opts:["5日（いつか）","10日（とおか）","15日（じゅうごにち）"],
+      ans:1,
+      vi:"Sau 6 tháng làm việc liên tục + đi làm ≥80%: được cấp <strong>10 ngày phép</strong> có lương hàng năm.",
+      jp:"6か月継続勤務・8割以上出勤で10労働日の有給休暇が付与されます。"
+    },
+    {
+      id:6,
+      q:"令和3年（れいわさんねん）の建設業（けんせつぎょう）における労働災害（ろうどうさいがい）の死亡者数（しぼうしゃすう）で、最（もっと）も多（おお）い原因（げんいん）はどれか。",
+      opts:["崩壊・倒壊（ほうかい・とうかい）","墜落・転落（ついらく・てんらく）","交通事故（こうつうじこ）"],
+      ans:1,
+      vi:"Nguyên nhân tử vong số 1 ngành XD năm 2021: <strong>墜落・転落 (rơi/ngã)</strong> = 110/288 vụ.",
+      jp:"最多は「墜落・転落」で288件中110件でした。"
+    },
+    {
+      id:7,
+      q:"ストレスチェックの実施（じっし）が義務付（ぎむづ）けられているのは、従業員（じゅうぎょういん）が何人（なんにん）以上（いじょう）の事業場（じぎょうじょう）か。",
+      opts:["30人（さんじゅうにん）以上（いじょう）","50人（ごじゅうにん）以上（いじょう）","100人（ひゃくにん）以上（いじょう）"],
+      ans:1,
+      vi:"Kiểm tra căng thẳng bắt buộc tại nơi làm có <strong>từ 50 người trở lên</strong>, 1 lần/năm.",
+      jp:"50人以上の事業場でストレスチェックの実施が義務付けられています。"
+    },
+    {
+      id:8,
+      q:"労災（ろうさい）保険（ほけん）の保険料（ほけんりょう）は誰（だれ）が全額（ぜんがく）負担（ふたん）するか。",
+      opts:["労働者（ろうどうしゃ）本人（ほんにん）","事業主（じぎょうしゅ）（会社・かいしゃ）","労働者（ろうどうしゃ）と事業主（じぎょうしゅ）が折半（せっぱん）"],
+      ans:1,
+      vi:"Bảo hiểm tai nạn LĐ: phí bảo hiểm do <strong>chủ doanh nghiệp</strong> đóng toàn bộ.",
+      jp:"労災保険の保険料は全額事業主（会社）が負担します。"
+    }
+  ],
+  's22': [
+    {
+      id:9,
+      q:"建設業法（けんせつぎょうほう）において許可（きょか）が必要（ひつよう）な業種（ぎょうしゅ）は全部（ぜんぶ）で何種類（なんしゅるい）あるか。",
+      opts:["25種類（にじゅうごしゅるい）","29種類（にじゅうきゅうしゅるい）","32種類（さんじゅうにしゅるい）"],
+      ans:1,
+      vi:"Luật Xây dựng quy định <strong>29 loại ngành nghề</strong> cần giấy phép hoạt động.",
+      jp:"建設業法で許可が必要な業種は29種類です。"
+    },
+    {
+      id:10,
+      q:"建設業法（けんせつぎょうほう）の5つの目的（もくてき）のうち、適正（てきせい）な施工（せこう）の確保（かくほ）に関係（かんけい）する役割（やくわり）はどれか。",
+      opts:["現場代理人（げんばだいりにん）","主任技術者（しゅにんぎじゅつしゃ）・監理技術者（かんりぎじゅつしゃ）","施工体制台帳（せこうたいせいだいちょう）"],
+      ans:1,
+      vi:"Đảm bảo thi công đúng chuẩn → bố trí <strong>主任技術者 / 監理技術者</strong> tại công trường.",
+      jp:"適正な施工確保のため、主任技術者・監理技術者の配置が義務付けられています。"
+    },
+    {
+      id:11,
+      q:"建設業法（けんせつぎょうほう）の目的（もくてき）として正しいものはどれか。",
+      opts:["廃棄物（はいきぶつ）の処理（しょり）を適正（てきせい）に行（おこな）うこと","公共（こうきょう）の福祉（ふくし）の増進（ぞうしん）に寄与（き よ）すること","労働者（ろうどうしゃ）の最低賃金（さいていちんぎん）を保障（ほしょう）すること"],
+      ans:1,
+      vi:"Mục đích của Luật Xây dựng: góp phần <strong>thúc đẩy phúc lợi công cộng</strong> (公共の福祉の増進).",
+      jp:"建設業法の目的は「公共の福祉の増進」に寄与することです。"
+    }
+  ],
+  's23': [
+    {
+      id:12,
+      q:"建築基準法（けんちくきじゅんほう）の「単体規定（たんたいきてい）」に含（ふく）まれるのはどれか。",
+      opts:["建ぺい率（けんぺいりつ）","耐震基準（たいしんきじゅん）","容積率（ようせきりつ）"],
+      ans:1,
+      vi:"<strong>単体規定</strong>: quy định cho công trình đơn lẻ, gồm <strong>tiêu chuẩn chống động đất (耐震基準)</strong>, an toàn kết cấu, phòng cháy…",
+      jp:"単体規定には耐震基準が含まれます。建ぺい率・容積率は集団規定です。"
+    },
+    {
+      id:13,
+      q:"建築基準法（けんちくきじゅんほう）の「集団規定（しゅうだんきてい）」が適用（てきよう）されるのは主（おも）にどこか。",
+      opts:["農村地域（のうそんちいき）全体（ぜんたい）","都市計画区域内（としけいかくくいきない）","山間部（さんかんぶ）の工場（こうじょう）地帯（ちたい）"],
+      ans:1,
+      vi:"<strong>集団規定</strong> áp dụng trong <strong>khu vực quy hoạch đô thị (都市計画区域内)</strong> và khu quy hoạch sắp thành đô thị.",
+      jp:"集団規定は原則として都市計画区域内・準都市計画区域内で適用されます。"
+    }
+  ],
+  's24': [
+    {
+      id:14,
+      q:"建設現場（けんせつげんば）から排出（はいしゅつ）される産業廃棄物（さんぎょうはいきぶつ）の処理（しょり）に関（かん）する「マニフェスト」を作成（さくせい）する義務（ぎむ）があるのはどれか。",
+      opts:["下請（したう）け業者（ぎょうしゃ）","元請（もとう）け業者（ぎょうしゃ）","発注者（はっちゅうしゃ）"],
+      ans:1,
+      vi:"Nhà thầu <strong>chính (元請け)</strong> có nghĩa vụ lập <strong>マニフェスト</strong> (bản kê khai rác thải công nghiệp).",
+      jp:"産業廃棄物のマニフェストは元請け業者が作成する義務があります。"
+    },
+    {
+      id:15,
+      q:"建設リサイクル法（けんせつリサイクルほう）で求（もと）められているのはどれか。",
+      opts:["廃棄物（はいきぶつ）をすべて埋（う）め立（た）てること","廃棄物（はいきぶつ）を資材（しざい）ごとに分別（ぶんべつ）して再資源化（さいしげんか）すること","廃棄物（はいきぶつ）の発生（はっせい）量（りょう）を報告（ほうこく）すること"],
+      ans:1,
+      vi:"Luật Tái chế XD: <strong>phân loại rác theo từng loại vật liệu</strong> để tái chế và tái sử dụng.",
+      jp:"建設リサイクル法では廃棄物を資材ごとに分別して再資源化することが求められます。"
+    },
+    {
+      id:16,
+      q:"アスベスト（石綿・いしわた）が使用（しよう）されている建築物（けんちくぶつ）を解体（かいたい）する場合（ばあい）、工事開始（こうじかいし）の何日前（なんにちまえ）までに都道府県知事（とどうふけんちじ）に届け出（とどけで）なければならないか。",
+      opts:["7日前（なのかまえ）","14日前（じゅうよっかまえ）","30日前（さんじゅうにちまえ）"],
+      ans:1,
+      vi:"Tháo dỡ công trình có <strong>amiăng (アスベスト)</strong>: phải thông báo cho <strong>UBND tỉnh trước 14 ngày</strong>.",
+      jp:"アスベストが使用されている建築物の解体は、工事開始の14日前までに届け出が必要です。"
+    }
+  ],
+  's27': [
+    {
+      id:17,
+      q:"消防法（しょうぼうほう）に基（もと）づいて建物（たてもの）に設置（せっち）が義務付（ぎむづ）けられている消火設備（しょうかせつび）として正しいものはどれか。",
+      opts:["エアコン（空調設備・くうちょうせつび）","スプリンクラー","給湯器（きゅうとうき）"],
+      ans:1,
+      vi:"<strong>スプリンクラー</strong> là thiết bị PCCC bắt buộc lắp trong công trình theo Luật PCCC.",
+      jp:"消防法に基づき、スプリンクラーなどの消火設備の設置が義務付けられています。"
+    },
+    {
+      id:18,
+      q:"建設工事（けんせつこうじ）の設計（せっけい）にあたり、騒音・振動（そうおん・しんどう）を低減（ていげん）するために検討（けんとう）すべき事項（じこう）として正しいものはどれか。",
+      opts:["高出力（こうしゅつりょく）の建設機械（けんせつきかい）を優先（ゆうせん）して選択（せんたく）する","低騒音型（ていそうおんがた）建設機械（けんせつきかい）を選択（せんたく）する","作業（さぎょう）時間（じかん）を夜間（やかん）に集中（しゅうちゅう）させる"],
+      ans:1,
+      vi:"Để giảm tiếng ồn và rung: ưu tiên chọn <strong>máy xây dựng loại ít tiếng ồn (低騒音型)</strong>.",
+      jp:"騒音・振動低減のため、低騒音型建設機械の選択が求められます。"
+    },
+    {
+      id:19,
+      q:"工事現場（こうじげんば）から発生（はっせい）するコンクリートを伝（つた）わった水（みず）の性質（せいしつ）として正（ただ）しいものはどれか。",
+      opts:["強（つよ）い酸性（さんせい）","高（こう）アルカリ性（せい）","中性（ちゅうせい）"],
+      ans:1,
+      vi:"Nước tiếp xúc bê tông trở thành nước <strong>kiềm cao (高アルカリ性)</strong> → cần xử lý trung hòa trước khi xả ra cống/sông.",
+      jp:"コンクリートを伝わった水は高アルカリ排水となるため、中和処理が必要です。"
+    }
+  ],
+  's2x': [
+    {
+      id:20,
+      q:"航空法（こうくうほう）により、表地（ひょうち）または水面（すいめん）から何メートル以上（いじょう）の高（たか）さの物件（ぶっけん）に航空障害灯（こうくうしょうがいとう）を設置（せっち）しなければならないか。",
+      opts:["45m以上（いじょう）","60m以上（いじょう）","100m以上（いじょう）"],
+      ans:1,
+      vi:"Theo Luật Hàng không: công trình cao <strong>từ 60m trở lên</strong> phải lắp <strong>đèn cảnh báo chướng ngại hàng không</strong>.",
+      jp:"60m以上の高さの物件には航空障害灯の設置が義務付けられています。"
+    },
+    {
+      id:21,
+      q:"電波法（でんぱほう）に関（かん）する記述（きじゅつ）として正（ただ）しいものはどれか。",
+      opts:["免許（めんきょ）が必要（ひつよう）なトランシーバーを無免許（むめんきょ）で使用（しよう）しても問題（もんだい）ない","海外製（かいがいせい）のトランシーバーは日本（にほん）で認可（にんか）されていなくても使用（しよう）できる","免許（めんきょ）なしで免許必要（ひつよう）トランシーバーを使（つか）うのは違法（いほう）である"],
+      ans:2,
+      vi:"Sử dụng máy bộ đàm cần giấy phép mà <strong>không có giấy phép = bất hợp pháp (違法)</strong>. Máy nước ngoài không được Nhật phê duyệt cũng bất hợp pháp.",
+      jp:"免許が必要なトランシーバーを無免許で使用することは違法です。"
+    },
+    {
+      id:22,
+      q:"航空法（こうくうほう）では、重量（じゅうりょう）が何グラム以上（いじょう）の無人航空機（むじんこうくうき）（ドローン）の登録（とうろく）が義務化（ぎむか）されているか。",
+      opts:["50g以上（いじょう）","100g以上（いじょう）","200g以上（いじょう）"],
+      ans:1,
+      vi:"Drone (máy bay không người lái) có trọng lượng <strong>từ 100g trở lên</strong> phải đăng ký theo Luật Hàng không.",
+      jp:"重量100g以上のドローンは無人航空機として登録が義務化されています。"
+    },
+    {
+      id:23,
+      q:"電気通信事業法（でんきつうしんじぎょうほう）において、電話（でんわ）などの端末（たんまつ）を回線（かいせん）に接続（せつぞく）する工事（こうじ）を行（おこな）える者（もの）はだれか。",
+      opts:["資格（しかく）のない一般（いっぱん）作業員（さぎょういん）","工事担任者資格（こうじたんにんしゃしかく）を持（も）つ技術者（ぎじゅつしゃ）","建設業許可（けんせつぎょうきょか）を持（も）つ業者（ぎょうしゃ）"],
+      ans:1,
+      vi:"Đấu nối thiết bị đầu cuối vào đường viễn thông phải do kỹ sư có <strong>工事担任者資格 (chứng chỉ đảm nhiệm thi công)</strong> thực hiện.",
+      jp:"電気通信回線への接続工事は工事担任者資格を持つ技術者が行います。"
+    }
+  ]
+};
+
+// ===== STATE =====
+let answered = {}, correct = 0, wrong = 0, done = 0;
+const totalQ = Object.values(SECTIONS).reduce((s,a)=>s+a.length,0);
+
+// ===== TOGGLE LESSON =====
+function toggleLesson(head){
+  const lesson = head.closest('.lesson');
+  lesson.classList.toggle('open');
+}
+
+// ===== BUILD QUIZ =====
+function buildQuiz(secId, questions){
+  const container = document.getElementById('qz-' + secId + '-cards');
+  if(!container) return;
+  questions.forEach((q, localIdx) => {
+    const globalIdx = secId + '_' + localIdx;
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'card_' + globalIdx;
+    const optsHtml = q.opts.map((o, i) => `
+      <li class="opt" id="opt_${globalIdx}_${i}" onclick="selectOpt('${globalIdx}',${i})">
+        <span class="opt-key">${String.fromCharCode(65+i)}</span>
+        <span>${o}</span>
+        <span class="opt-icon"></span>
+      </li>`).join('');
+    card.innerHTML = `
+      <div class="q-num-row">
+        <span class="q-num">問 ${q.id}</span>
+        <span class="q-pts">4点</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <ul class="opts">${optsHtml}</ul>
+      <button class="check-btn" id="btn_${globalIdx}" disabled onclick="checkQ('${globalIdx}',${q.ans},'${secId}',${localIdx})">答えを確認する ✔</button>
+      <div class="explain" id="ex_${globalIdx}"></div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+// ===== SELECT OPTION =====
+function selectOpt(gIdx, oIdx){
+  if(answered[gIdx] !== undefined) return;
+  const opts = document.querySelectorAll(`[id^="opt_${gIdx}_"]`);
+  opts.forEach(o => o.classList.remove('selected'));
+  document.getElementById(`opt_${gIdx}_${oIdx}`).classList.add('selected');
+  const btn = document.getElementById(`btn_${gIdx}`);
+  btn.disabled = false;
+  btn.dataset.sel = oIdx;
+}
+
+// ===== CHECK QUESTION =====
+function checkQ(gIdx, ans, secId, localIdx){
+  const btn = document.getElementById(`btn_${gIdx}`);
+  const sel = parseInt(btn.dataset.sel);
+  const q = SECTIONS[secId][localIdx];
+  const opts = document.querySelectorAll(`[id^="opt_${gIdx}_"]`);
+
+  answered[gIdx] = sel;
+  btn.disabled = true;
+
+  const isCorrect = (sel === ans);
+  if(isCorrect) correct++; else wrong++;
+  done++;
+
+  opts.forEach((o, i) => {
+    o.classList.remove('selected');
+    if(i === ans){ o.classList.add('correct'); o.querySelector('.opt-icon').textContent = '✅'; }
+    else if(i === sel && !isCorrect){ o.classList.add('wrong'); o.querySelector('.opt-icon').textContent = '❌'; }
+    else o.classList.add('disabled');
+    o.onclick = null;
+  });
+
+  const card = document.getElementById('card_' + gIdx);
+  card.classList.add(isCorrect ? 'all-correct' : 'has-wrong');
+
+  const ex = document.getElementById('ex_' + gIdx);
+  const ansKey = String.fromCharCode(65 + ans);
+  ex.innerHTML = `
+    <div class="explain-header">
+      <span class="ans-mark">こたえ：</span>
+      <span class="ans-correct">${ansKey}. ${q.opts[ans]}</span>
+      <span style="margin-left:5px;font-size:20px">${isCorrect ? '🎉' : '💡'}</span>
+    </div>
+    <div class="explain-body">
+      🇻🇳 ${q.vi}
+      <div class="jp">🇯🇵 ${q.jp}</div>
+    </div>
+  `;
+  ex.classList.add('show');
+
+  updateScore();
+  if(done === totalQ) document.getElementById('submitBtn').disabled = false;
+}
+
+// ===== UPDATE SCORE =====
+function updateScore(){
+  document.getElementById('sc-done').textContent = done;
+  document.getElementById('sc-cor').textContent = correct;
+  document.getElementById('sc-wrg').textContent = wrong;
+  const pct = Math.round(done / totalQ * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-text').textContent = pct + '% hoàn thành';
+}
+
+// ===== SUBMIT =====
+function submitAll(){
+  const score = correct * 4;
+  const total = totalQ * 4;
+  const pct = Math.round(correct / totalQ * 100);
+  let msg = '';
+  if(pct >= 90) msg = '🏆 Xuất sắc! Bạn sẵn sàng thi thật rồi!';
+  else if(pct >= 70) msg = '👍 Khá tốt! Ôn thêm một chút nữa nhé!';
+  else if(pct >= 50) msg = '📚 Cần ôn thêm. Đừng nản, cố lên!';
+  else msg = '💪 Cần luyện tập nhiều hơn. Xem lại lý thuyết nhé!';
+
+  document.getElementById('resScore').innerHTML = `${score}<span>/${total}</span>`;
+  document.getElementById('resMsg').textContent = msg;
+  document.getElementById('res-cor').textContent = correct;
+  document.getElementById('res-wrg').textContent = wrong;
+  document.getElementById('res-pct').textContent = pct + '%';
+
+  const rp = document.getElementById('resultPanel');
+  rp.classList.add('show');
+  rp.scrollIntoView({behavior:'smooth'});
+}
+
+// ===== RETRY =====
+function retry(){
+  answered = {}; correct = 0; wrong = 0; done = 0;
+  document.getElementById('resultPanel').classList.remove('show');
+  document.getElementById('submitBtn').disabled = true;
+  updateScore();
+
+  // Rebuild all quiz zones
+  Object.keys(SECTIONS).forEach(secId => {
+    const c = document.getElementById('qz-' + secId + '-cards');
+    if(c) c.innerHTML = '';
+    buildQuiz(secId, SECTIONS[secId]);
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ===== INIT =====
+Object.keys(SECTIONS).forEach(secId => {
+  buildQuiz(secId, SECTIONS[secId]);
+});
+</script>
+</body>
+</html>
